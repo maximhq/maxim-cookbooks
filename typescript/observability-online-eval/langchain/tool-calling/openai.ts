@@ -2,8 +2,8 @@ import { tool } from "@langchain/core/tools";
 import { z } from "zod";
 import { ChatOpenAI } from "@langchain/openai";
 import { Maxim } from "@maximai/maxim-js";
-import { MaximLangchainTracer } from "@maximai/maxim-js-langchain";
-import { HumanMessage } from "@langchain/core/messages";
+import { MaximLangchainTracer } from "@maximai/maxim-js/langchain";
+import { BaseMessage, HumanMessage } from "@langchain/core/messages";
 
 import "dotenv/config";
 
@@ -67,7 +67,7 @@ async function main() {
 
     const llmWithTools = llm.bindTools([calculatorTool]);
 
-    const messages = [new HumanMessage("Hi OpenAI, What is 3 * 12?")];
+    const messages: BaseMessage[] = [new HumanMessage("Hi OpenAI, What is 3 * 12?")];
 
     const aiMessage = await llmWithTools.invoke(messages);
 

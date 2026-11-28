@@ -1,6 +1,6 @@
 import { AzureChatOpenAI } from "@langchain/openai";
 import { Maxim } from "@maximai/maxim-js";
-import { MaximLangchainTracer } from "@maximai/maxim-js-langchain";
+import { MaximLangchainTracer } from "@maximai/maxim-js/langchain";
 import { z } from "zod";
 import { tool } from "@langchain/core/tools";
 
