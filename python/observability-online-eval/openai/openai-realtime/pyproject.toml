@@ -12,3 +12,8 @@ dependencies = [
   "sounddevice>=0.5.3",
   "websockets>=15.0.1",
 ]
+
+[tool.uv]
+constraint-dependencies = [
+  "certifi>=2026.10.18",
+]

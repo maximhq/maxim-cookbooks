@@ -8,3 +8,8 @@ dependencies = [
     "maxim-py>=3.7.0",
     "python-dotenv>=1.1.0",
 ]
+
+[tool.uv]
+constraint-dependencies = [
+  "certifi>=2026.10.18",
+]

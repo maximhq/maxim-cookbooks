@@ -1,7 +1,7 @@
 [project]
 name = "maxim-observability-openai"
 version = "0.1.0"
-requires-python = "==3.10.16"
+requires-python = ">=3.11"
 description = "Maxim AI cookbook for gemini."
 authors = [{ name = "Maxim Engineering", email = "eng@getmaxim.ai" }]
 dependencies = [
@@ -15,4 +15,7 @@ dependencies = [
 constraint-dependencies = [
   "pyjwt>=2.15.0",
   "urllib3>=2.8.0",
+  "tornado>=6.6.1",
+  "opentelemetry-api>=1.45.2",
+  "certifi>=2026.10.18",
 ]

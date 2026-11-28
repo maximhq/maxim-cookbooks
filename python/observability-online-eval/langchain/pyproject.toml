@@ -1,7 +1,7 @@
 [project]
 name = "maxim-langchain-tracing"
 version = "0.1.0"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 description = "Maxim AI cookbook for tracing lanchain."
 authors = [{ name = "Maxim Engineering", email = "eng@getmaxim.ai" }]
 dependencies = [
@@ -21,3 +21,15 @@ dependencies = [
 
 # [tool.uv.sources]
 # maxim-py = { path = "../../../../maxim-py", editable = true }
+
+[tool.uv]
+constraint-dependencies = [
+  "aiohttp>=3.14.4",
+  "tornado>=6.6.1",
+  "opentelemetry-api>=1.45.2",
+  "pyasn1>=0.6.5",
+  "filelock>=4.2.1",
+  "langgraph>=1.2.14",
+  "langgraph-sdk>=0.4.6",
+  "certifi>=2026.10.18",
+]
