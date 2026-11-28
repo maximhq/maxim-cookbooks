@@ -14,10 +14,15 @@ import { z } from "zod";
 
 // Together AI exposes an OpenAI-compatible API, so ChatOpenAI works with a custom baseURL.
 // (ChatTogetherAI was removed from @langchain/community in 1.x.)
+const togetherApiKey = process.env.TOGETHER_AI_API_KEY;
+if (!togetherApiKey) {
+    // Fail fast: otherwise ChatOpenAI falls back to OPENAI_API_KEY and would send it to Together.
+    throw new Error("TOGETHER_AI_API_KEY is not set");
+}
 const model = new ChatOpenAI({
     model: "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo",
     temperature: 0,
-    apiKey: process.env.TOGETHER_AI_API_KEY,
+    apiKey: togetherApiKey,
     configuration: { baseURL: "https://api.together.xyz/v1" },
 });
 

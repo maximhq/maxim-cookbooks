@@ -53,7 +53,15 @@ def create_vm_instance(state: CUAState, config: RunnableConfig):
             f"Invalid environment. Must be one of 'web', 'ubuntu', or 'windows'. Received: {environment}"
         )
 
-    stream_url = instance.get_stream_url().stream_url
+    try:
+        stream_url = instance.get_stream_url().stream_url
+    except Exception:
+        # Don't leak a running VM if initialization fails; it would otherwise run until timeout.
+        try:
+            instance.stop()
+        except Exception as stop_error:
+            print(f"Failed to stop instance {instance.id} after init failure: {stop_error}")
+        raise
 
     return {
         "instance_id": instance.id,

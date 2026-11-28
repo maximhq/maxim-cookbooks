@@ -86,11 +86,22 @@ def take_computer_action(state: CUAState, config: RunnableConfig) -> Dict[str, A
         stream_url_response: InstanceGetStreamUrlResponse = instance.get_stream_url()
         stream_url = stream_url_response.stream_url
 
-        writer = get_stream_writer()
-        writer({"stream_url": stream_url})
+    # Always publish the stream URL to the custom stream (create_vm_instance may have cached it in
+    # state already) so that clients get it before any actions are taken.
+    writer = get_stream_writer()
+    writer({"stream_url": stream_url})
 
     output = tool_outputs[-1]
     action = output.get("action")
+
+    pending_safety_checks = output.get("pending_safety_checks") or []
+    if pending_safety_checks:
+        # OpenAI requires human oversight for flagged computer calls. This example has no approval
+        # step, so refuse to execute the action instead of acting without review.
+        raise RuntimeError(
+            "Computer call has pending safety checks that require human approval before it can run: "
+            + "; ".join(f"{c.get('code')}: {c.get('message')}" for c in pending_safety_checks)
+        )
     tool_message: Optional[ToolMessage] = None
 
     try:
@@ -156,8 +167,9 @@ def take_computer_action(state: CUAState, config: RunnableConfig) -> Dict[str, A
                 "additional_kwargs": {"type": "computer_call_output"},
             }
     except Exception as e:
-        print(f"\n\nFailed to execute computer call: {e}\n\n")
-        print(f"Computer call details: {output}\n\n")
+        # Surface the failure instead of silently ending the graph. Not retried: the action may
+        # already have taken effect on the remote machine.
+        raise RuntimeError(f"Failed to execute computer call {output.get('call_id')}: {e}") from e
 
     update: Dict[str, Any] = {
         "instance_id": instance.id,
