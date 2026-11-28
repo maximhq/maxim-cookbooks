@@ -1,7 +1,7 @@
 [project]
 name = "maxim-langgraph-cookbook"
 version = "0.1.0"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 description = "Maxim AI cookbook for gemini."
 authors = [{ name = "Maxim Engineering", email = "eng@getmaxim.ai" }]
 dependencies = [
@@ -15,4 +15,14 @@ dependencies = [
     "maxim-py==3.9.6",
     "python-dotenv>=1.0.1",
     "tqdm>=4.67.1",
+]
+
+[tool.uv]
+constraint-dependencies = [
+  "aiohttp>=3.14.4",
+  "tornado>=6.6.1",
+  "langgraph>=1.2.14",
+  "langgraph-sdk>=0.4.6",
+  "certifi>=2026.10.18",
+  "multidict>=6.9.1,<7",
 ]

@@ -19,4 +19,5 @@ dependencies = [
 constraint-dependencies = [
   "pyjwt>=2.15.0",
   "urllib3>=2.8.0",
+  "certifi>=2026.10.18",
 ]

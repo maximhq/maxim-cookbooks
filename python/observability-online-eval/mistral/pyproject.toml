@@ -10,3 +10,9 @@ dependencies = [
     "mistralai>=1.8.1",
     "python-dotenv>=1.1.0",
 ]
+
+[tool.uv]
+constraint-dependencies = [
+  "tornado>=6.6.1",
+  "certifi>=2026.10.18",
+]

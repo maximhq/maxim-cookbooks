@@ -14,7 +14,7 @@ dependencies = [
     "maxim-py",
 ]
 
-requires-python = ">=3.10,<3.13"
+requires-python = ">=3.11,<3.13"
 
 [dependency-groups]
 dev = [
@@ -104,4 +104,13 @@ agent_directory = "financial_advisor"
 constraint-dependencies = [
   "pyjwt>=2.15.0",
   "urllib3>=2.8.0",
+  "nltk>=3.10.4",
+  "aiohttp>=3.14.4",
+  "authlib>=1.9.1",
+  "pyasn1>=0.6.5",
+  "joserfc>=1.7.6",
+  "filelock>=4.2.1",
+  "certifi>=2026.10.18",
+  "mako>=1.4.2",
+  "fsspec>=2026.6.0",
 ]

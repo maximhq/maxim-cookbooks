@@ -8,3 +8,8 @@ dependencies = [
     "ipykernel>=6.29.5",
     "python-dotenv>=1.1.0",
 ]
+
+[tool.uv]
+constraint-dependencies = [
+  "tornado>=6.6.1",
+]

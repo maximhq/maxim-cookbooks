@@ -19,4 +19,13 @@ dependencies = [
 constraint-dependencies = [
   "pyjwt>=2.15.0",
   "urllib3>=2.8.0",
+  "aiohttp>=3.14.4",
+  "tornado>=6.6.1",
+  "maxim-py>=3.14.20",
+  "opentelemetry-api>=1.45.2",
+  "pillow>=13.0.0",
+  "pyasn1>=0.6.5",
+  "filelock>=4.2.1",
+  "certifi>=2026.10.18",
+  "fsspec>=2026.6.0",
 ]

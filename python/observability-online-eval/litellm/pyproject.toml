@@ -1,7 +1,7 @@
 [project]
 name = "maxim-litellm-tracing"
 version = "0.1.0"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 description = "Maxim AI cookbook for tracing litellm."
 authors = [{ name = "Maxim Engineering", email = "eng@getmaxim.ai" }]
 dependencies = [
@@ -11,4 +11,14 @@ dependencies = [
  "python-dotenv>=1.0.1",
  "together>=1.4.6",
  "maxim-py>=3.9.6",
+]
+
+[tool.uv]
+constraint-dependencies = [
+  "aiohttp>=3.14.4",
+  "tornado>=6.6.1",
+  "filelock>=4.2.1",
+  "litellm>=1.101.3",
+  "certifi>=2026.10.18",
+  "fsspec>=2026.6.0",
 ]

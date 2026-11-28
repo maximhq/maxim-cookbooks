@@ -48,7 +48,7 @@ to implement this workflow.
 
 1.  **Prerequisites**
 
-    *   Python 3.10+
+    *   Python 3.11 or 3.12
     *   uv
         *   For dependency management and packaging. Please follow the
             instructions on the official
