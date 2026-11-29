@@ -62,7 +62,7 @@ async def test_happy_path():
         new_message=content,
     ):
         print(event)
-        if event.content.parts and event.content.parts[0].text:
+        if event.content and event.content.parts and event.content.parts[0].text:
             response = event.content.parts[0].text
 
     # The answer in the input is wrong, so we expect the agent to provided a

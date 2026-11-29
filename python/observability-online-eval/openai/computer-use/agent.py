@@ -6,8 +6,8 @@ from langchain_core.messages import AnyMessage
 from langchain_openai import ChatOpenAI
 from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, Field
-from langgraph_cua import create_cua
-from langgraph_cua.types import CUAState
+from cua import create_cua
+from cua.types import CUAState
 from maxim.decorators.langchain import langchain_callback, langgraph_agent
 from maxim.decorators import trace, current_trace
 from maxim import Maxim

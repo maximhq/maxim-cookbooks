@@ -1,4 +1,4 @@
-import { ChatTogetherAI } from "@langchain/community/chat_models/togetherai";
+import { ChatOpenAI } from "@langchain/openai";
 import { isAIMessage } from "@langchain/core/messages";
 import {
     Annotation,
@@ -8,14 +8,22 @@ import {
     StateGraph,
 } from "@langchain/langgraph";
 import { Maxim } from "@maximai/maxim-js";
-import { MaximLangchainTracer } from "@maximai/maxim-js-langchain";
+import { MaximLangchainTracer } from "@maximai/maxim-js/langchain";
 import "dotenv/config";
 import { z } from "zod";
-import { zodToJsonSchema } from "zod-to-json-schema";
 
-const model = new ChatTogetherAI({
+// Together AI exposes an OpenAI-compatible API, so ChatOpenAI works with a custom baseURL.
+// (ChatTogetherAI was removed from @langchain/community in 1.x.)
+const togetherApiKey = process.env.TOGETHER_AI_API_KEY;
+if (!togetherApiKey) {
+    // Fail fast: otherwise ChatOpenAI falls back to OPENAI_API_KEY and would send it to Together.
+    throw new Error("TOGETHER_AI_API_KEY is not set");
+}
+const model = new ChatOpenAI({
     model: "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo",
     temperature: 0,
+    apiKey: togetherApiKey,
+    configuration: { baseURL: "https://api.together.xyz/v1" },
 });
 
 const StateAnnotation = Annotation.Root({
@@ -59,12 +67,15 @@ const initialSupport = async (state: typeof StateAnnotation.State) => {
         ],
         {
             response_format: {
-                type: "json_object",
-                schema: zodToJsonSchema(
-                    z.object({
-                        nextRepresentative: z.enum(["BILLING", "TECHNICAL", "RESPOND"]),
-                    })
-                ),
+                type: "json_schema",
+                json_schema: {
+                    name: "routing",
+                    schema: z.toJSONSchema(
+                        z.object({
+                            nextRepresentative: z.enum(["BILLING", "TECHNICAL", "RESPOND"]),
+                        })
+                    ),
+                },
             },
         }
     );
@@ -129,12 +140,15 @@ const billingSupport = async (state: typeof StateAnnotation.State) => {
         ],
         {
             response_format: {
-                type: "json_object",
-                schema: zodToJsonSchema(
-                    z.object({
-                        nextRepresentative: z.enum(["REFUND", "RESPOND"]),
-                    })
-                ),
+                type: "json_schema",
+                json_schema: {
+                    name: "refund",
+                    schema: z.toJSONSchema(
+                        z.object({
+                            nextRepresentative: z.enum(["REFUND", "RESPOND"]),
+                        })
+                    ),
+                },
             },
         }
     );

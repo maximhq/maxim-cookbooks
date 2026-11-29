@@ -6,11 +6,11 @@ authors = [{ name = "Antonio Gulli", email = "gulli@google.com" }]
 license = "Apache-2.0"
 readme = "README.md"
 dependencies = [
-    "google-cloud-aiplatform[adk,agent-engines]>=1.93.0,<2",
+    "google-cloud-aiplatform[adk,agent-engines]>=2.0.0,<3",
     "google-genai>=1.9.0",
     "pydantic>=2.10.6",
     "python-dotenv>=1.0.1",
-    "google-adk>=1.0.0,<2",
+    "google-adk>=2.0.0,<3",
     "maxim-py",
 ]
 
@@ -20,7 +20,7 @@ requires-python = ">=3.11,<3.13"
 dev = [
     "pytest>=8.3.2",
     "pytest-asyncio>=0.23.7",
-    "google-adk[eval]>=1.0.0",
+    "google-adk[eval]>=2.0.0,<3",
     "nest-asyncio>=1.6.0",
     "agent-starter-pack>=0.14.1",
 ]
@@ -113,4 +113,6 @@ constraint-dependencies = [
   "certifi>=2026.10.18",
   "mako>=1.4.2",
   "fsspec>=2026.6.0",
+  "litellm>=1.95.0",
+  "opentelemetry-api>=1.45.2",
 ]

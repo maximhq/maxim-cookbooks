@@ -5,11 +5,15 @@ description = "Langgraph CUA logging via Maxim"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "langgraph-cua==0.0.1",
-    "langchain==0.3.26",
-    "openai==2.44.0",
+    # langgraph-cua (0.0.1, unmaintained) pinned langgraph<0.4 and a vulnerable
+    # langgraph-sdk, so its graph is vendored and ported to LangGraph 1.x in ./cua
+    "langgraph>=1.2.24,<2",
+    "langchain>=1.0.0,<2",
+    "langchain-core>=1.8.5,<2",
+    "langchain-openai>=1.8.5,<2",
+    "openai>=2.45.0,<3",
     "scrapybara==2.5.3",
-    "maxim-py==3.9.6",
+    "maxim-py==3.14.20",
     "python-dotenv>=1.1.1",
 ]
 
@@ -17,4 +21,5 @@ dependencies = [
 constraint-dependencies = [
   "urllib3>=2.8.0",
   "certifi>=2026.10.18",
+  "langgraph-sdk>=0.4.4",
 ]
